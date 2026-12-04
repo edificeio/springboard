@@ -112,7 +112,7 @@ buildFront() {
   chmod -R 777 assets/ || true
   find -L assets/js/ -mindepth 1 -maxdepth 1 -not -name 'package.json' -not -name '.npmrc' -exec rm -rf {} \;
   find -L assets/themes/ -mindepth 1 -maxdepth 1 -not -name 'package.json' -not -name '.npmrc' -exec rm -rf {} \;
-  find -L assets/widgets/ -mindepth 1 -maxdepth 1 -not -name 'package.json' -not -name '.npmrc' -exec rm -rf {} \;
+  find -L assets/widgets/ -mindepth 1 -maxdepth 1 -not -name 'package.json' -not -name '.npmrc' -not -name 'widgets-order.json' -exec rm -rf {} \;
   #run pnpm install
   sed -i "s/BOWER_USERNAME/$BOWER_USERNAME/" assets/widgets/package.json
   sed -i "s/BOWER_PASSWORD/$BOWER_PASSWORD/" assets/widgets/package.json
@@ -120,7 +120,7 @@ buildFront() {
   #clean
   find -L assets/js/ -mindepth 1 -maxdepth 1 -not -name 'node_modules' -exec rm -rf {} \;
   find -L assets/themes/ -mindepth 1 -maxdepth 1 -not -name 'node_modules' -exec rm -rf {} \;
-  find -L assets/widgets/ -mindepth 1 -maxdepth 1 -not -name 'node_modules' -exec rm -rf {} \;
+  find -L assets/widgets/ -mindepth 1 -maxdepth 1 -not -name 'node_modules' -not -name 'widgets-order.json' -exec rm -rf {} \;
   #move artefact
   mv assets/widgets/node_modules/* assets/widgets/
   find -L ./assets/js/node_modules/ -mindepth 1 -maxdepth 2 -type d -name "dist" | sed -e "s/assets\/js\/node_modules\///"  | sed -e "s/dist//" | xargs -i mv ./assets/js/node_modules/{}dist/ ./assets/js/{}
